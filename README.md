@@ -148,7 +148,7 @@ func fallibleFunction() error {
 	if err := innerFunction(); err != nil {
 		return fmt.Errorf("inner function failed: %w", err)
 	}
-    return nil
+	return nil
 }
 
 func innerFunction() error {
@@ -179,8 +179,8 @@ func innerFunction() error {
 
 ![Screenshot of log message in a terminal](https://github.com/hermannm/devlog/blob/780458879f01afbdf3ef0dcad2439626d029cea8/devlog-example-output-3.png?raw=true)
 
-Here we've set `devlog.Options.RenameErrorAttrKey` to rename the `error` attribute to `cause`, to
-avoid the repetition of `ERROR` logs with `error` attributes.
+Here we've set `devlog.Options.RenameErrorAttrKey` to rename the `"error"` attribute to `"cause"`,
+to avoid the repetition of `ERROR` logs with `error` attributes.
 
 `errlog` also has special support for the
 [`hermannm.dev/wrap`](https://pkg.go.dev/hermannm.dev/wrap) library, which lets you attach
