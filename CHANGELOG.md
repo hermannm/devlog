@@ -1,8 +1,17 @@
 # Changelog
 
+## [v0.8.0] - 2026-12-14
+
+- **Breaking:** Bump required Go version to 1.27
+- `devlog`:
+    - Update [`neilotoole/jsoncolor`](https://github.com/neilotoole/jsoncolor) dependency to add
+      support for logging structs that implement the new
+      [`encoding/json/v2.MarshalerTo`](https://pkg.go.dev/encoding/json/v2#MarshalerTo) interface
+      (see [issue #82 in `jsoncolor`](https://github.com/neilotoole/jsoncolor/issues/82))
+
 ## [v0.7.1] - 2026-10-24
 
-- `devlog`
+- `devlog`:
     - Change list item prefix in error attributes from `-` to `>`, to emphasize that it's a cause
       chain and not a list of simultaneous errors
         - Old:
@@ -34,7 +43,7 @@
         - `ctxlog` provides `ctxlog.WithAttrs` to replace `log.AddContextAttrs`
     - These packages are independent. A third subpackage, `sloginit`, is introduced to streamline
       setup of your logger with `devlog`, `errlog` and `ctxlog`
-- `devlog`
+- `devlog`:
     - Add `TimeFormatNone` to exclude time from log output
     - Add `Options.RenameErrorAttrKey` to avoid repetition when adding `error` attributes to `ERROR`
       logs
@@ -220,7 +229,9 @@
 
 - Initial release
 
-[Unreleased]: https://github.com/hermannm/devlog/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/hermannm/devlog/compare/v0.8.0...HEAD
+
+[v0.8.0]: https://github.com/hermannm/devlog/compare/v0.7.1...v0.8.0
 
 [v0.7.1]: https://github.com/hermannm/devlog/compare/v0.7.0...v0.7.1
 
