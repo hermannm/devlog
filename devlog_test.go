@@ -3,6 +3,7 @@ package devlog_test
 import (
 	"bytes"
 	"context"
+	"encoding/json/jsontext"
 	"fmt"
 	"log/slog"
 	"strings"
@@ -126,6 +127,69 @@ func TestStructAttr(t *testing.T) {
 	expectedOutput := `event: {
     "id": 1000,
     "type": "ORDER_UPDATED"
+  }`
+
+	assert.Contains(t, output, expectedOutput)
+}
+
+type event2 struct {
+	ID int `json:"id"`
+}
+
+// Implements [encoding/json.Marshaler].
+func (e event2) MarshalJSON() ([]byte, error) {
+	json := fmt.Sprintf(`{"id":%d}`, e.ID)
+	return []byte(json), nil
+}
+
+func TestStructAttrWithMarshalJSON(t *testing.T) {
+	event := event2{ID: 1001}
+
+	output := getLogOutput(
+		func() {
+			slog.Error("Failed to process event", "event", event)
+		},
+	)
+
+	expectedOutput := `event: {
+    "id": 1001
+  }`
+
+	assert.Contains(t, output, expectedOutput)
+}
+
+type event3 struct {
+	ID int
+}
+
+// Implements [encoding/json/v2.MarshalerTo].
+func (e event3) MarshalJSONTo(enc *jsontext.Encoder) error {
+	if err := enc.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := enc.WriteToken(jsontext.String("id")); err != nil {
+		return err
+	}
+	if err := enc.WriteToken(jsontext.Int(int64(e.ID))); err != nil {
+		return err
+	}
+	if err := enc.WriteToken(jsontext.EndObject); err != nil {
+		return err
+	}
+	return nil
+}
+
+func TestStructAttrWithMarshalJSONTo(t *testing.T) {
+	event := event3{ID: 1002}
+
+	output := getLogOutput(
+		func() {
+			slog.Error("Failed to process event", "event", event)
+		},
+	)
+
+	expectedOutput := `event: {
+    "id": 1002
   }`
 
 	assert.Contains(t, output, expectedOutput)
@@ -292,7 +356,7 @@ func TestSource(t *testing.T) {
 	)
 
 	assert.Contains(t, output, "\n  source: hermannm.dev/devlog_test.TestSource")
-	assert.Contains(t, output, "devlog_test.go:290")
+	assert.Contains(t, output, "devlog_test.go:354")
 }
 
 func TestRenameErrorAttrKey(t *testing.T) {
